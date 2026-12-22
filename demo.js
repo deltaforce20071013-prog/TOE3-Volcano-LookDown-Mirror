@@ -2,6 +2,7 @@ import * as THREE from "three";
 
 const mainHost = document.querySelector("#mainView");
 const mirrorHost = document.querySelector("#mirrorView");
+const frontMirrorHost = document.querySelector("#frontMirrorView");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9db5c2);
 scene.fog = new THREE.Fog(0x9db5c2, 18, 65);
@@ -11,14 +12,17 @@ mainCamera.position.set(5.6, 3.5, 6.5);
 mainCamera.lookAt(0, 1.05, -0.2);
 
 const mirrorCamera = new THREE.PerspectiveCamera(62, 1, 0.05, 24);
+const frontMirrorCamera = new THREE.PerspectiveCamera(68, 1, 0.05, 24);
 const mainRenderer = new THREE.WebGLRenderer({antialias:true, powerPreference:"low-power"});
 const mirrorRenderer = new THREE.WebGLRenderer({antialias:true, powerPreference:"low-power"});
-for (const r of [mainRenderer, mirrorRenderer]) {
-  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  r.outputColorSpace = THREE.SRGBColorSpace;
+const frontMirrorRenderer = new THREE.WebGLRenderer({antialias:true, powerPreference:"low-power"});
+for (const renderer of [mainRenderer, mirrorRenderer, frontMirrorRenderer]) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
 }
 mainHost.appendChild(mainRenderer.domElement);
 mirrorHost.prepend(mirrorRenderer.domElement);
+frontMirrorHost.prepend(frontMirrorRenderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xe5f4ff, 0x5a6268, 2.1));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -45,7 +49,7 @@ const verge = new THREE.Mesh(new THREE.BoxGeometry(5,.08,48),mat(0x68775e));
 verge.position.set(4.8,-.08,-1);
 scene.add(verge);
 
-// Simplified truck geometry for camera-angle testing, not a Volcano game model.
+// Simplified truck geometry for camera-angle testing, not the actual Volcano model.
 const truck = new THREE.Group();
 scene.add(truck);
 const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.05,.48,4.6),mat(0x252b30));
@@ -70,25 +74,15 @@ for(const x of [-1.08,1.08]){
     hub.rotation.z=Math.PI/2;hub.position.set(x*1.01,.52,z);truck.add(hub);
   }
 }
-// Front-right marker to make the desired blind-zone region easy to identify.
 const marker = new THREE.Mesh(new THREE.BoxGeometry(.48,.025,1.05),new THREE.MeshBasicMaterial({color:0xe7b94d}));
 marker.position.set(1.34,.012,-2.45);scene.add(marker);
 
-function resize(){
-  const a=mainHost.clientWidth,b=mainHost.clientHeight;
-  mainRenderer.setSize(a,b,false);mainCamera.aspect=a/Math.max(b,1);mainCamera.updateProjectionMatrix();
-  const c=mirrorHost.clientWidth,d=mirrorHost.clientHeight;
-  mirrorRenderer.setSize(c,d,false);mirrorCamera.aspect=c/Math.max(d,1);mirrorCamera.updateProjectionMatrix();
-}
-new ResizeObserver(resize).observe(mainHost);
-new ResizeObserver(resize).observe(mirrorHost);
-resize();
-
+// Right-side down-facing camera: aimed at the front-right wheel and road edge.
 const pitchInput=document.querySelector("#pitch");
 const yawInput=document.querySelector("#yaw");
 const pitchValue=document.querySelector("#pitchValue");
 const yawValue=document.querySelector("#yawValue");
-function updateMirror(){
+function updateRightMirror(){
   const pitch=Number(pitchInput.value)*Math.PI/180;
   const yaw=Number(yawInput.value)*Math.PI/180;
   const origin=new THREE.Vector3(1.22,2.92,-1.25);
@@ -100,21 +94,59 @@ function updateMirror(){
   );
   mirrorCamera.position.copy(origin);
   mirrorCamera.lookAt(target);
-  mirrorCamera.updateProjectionMatrix();
   pitchValue.value=pitchInput.value+"°";
   yawValue.value=yawInput.value+"°";
 }
-pitchInput.addEventListener("input",updateMirror);
-yawInput.addEventListener("input",updateMirror);
+
+// Front down-facing camera: mounted above the windshield and aimed over the bumper.
+const frontPitchInput=document.querySelector("#frontPitch");
+const frontPitchValue=document.querySelector("#frontPitchValue");
+function updateFrontMirror(){
+  const pitch=Number(frontPitchInput.value)*Math.PI/180;
+  const origin=new THREE.Vector3(0,3.08,-2.05);
+  const distance=3.7;
+  const target=new THREE.Vector3(
+    origin.x,
+    origin.y - Math.sin(pitch)*distance,
+    origin.z - Math.cos(pitch)*distance
+  );
+  frontMirrorCamera.position.copy(origin);
+  frontMirrorCamera.lookAt(target);
+  frontPitchValue.value=frontPitchInput.value+"°";
+}
+
+function resize(){
+  const a=mainHost.clientWidth,b=mainHost.clientHeight;
+  mainRenderer.setSize(a,b,false);mainCamera.aspect=a/Math.max(b,1);mainCamera.updateProjectionMatrix();
+  const c=mirrorHost.clientWidth,d=mirrorHost.clientHeight;
+  mirrorRenderer.setSize(c,d,false);mirrorCamera.aspect=c/Math.max(d,1);mirrorCamera.updateProjectionMatrix();
+  const e=frontMirrorHost.clientWidth,f=frontMirrorHost.clientHeight;
+  frontMirrorRenderer.setSize(e,f,false);frontMirrorCamera.aspect=e/Math.max(f,1);frontMirrorCamera.updateProjectionMatrix();
+}
+if ("ResizeObserver" in window) {
+  new ResizeObserver(resize).observe(mainHost);
+  new ResizeObserver(resize).observe(mirrorHost);
+  new ResizeObserver(resize).observe(frontMirrorHost);
+} else {
+  window.addEventListener("resize",resize);
+}
+resize();
+
+pitchInput.addEventListener("input",updateRightMirror);
+yawInput.addEventListener("input",updateRightMirror);
+frontPitchInput.addEventListener("input",updateFrontMirror);
 document.querySelector("#reset").addEventListener("click",()=>{
-  pitchInput.value="58";yawInput.value="14";updateMirror();
+  pitchInput.value="58";yawInput.value="14";frontPitchInput.value="68";
+  updateRightMirror();updateFrontMirror();
 });
-updateMirror();
+updateRightMirror();
+updateFrontMirror();
 
 function animate(){
   requestAnimationFrame(animate);
   for(const w of wheels) w.rotation.x += 0.001;
   mainRenderer.render(scene,mainCamera);
   mirrorRenderer.render(scene,mirrorCamera);
+  frontMirrorRenderer.render(scene,frontMirrorCamera);
 }
 animate();
