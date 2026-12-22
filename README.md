@@ -14,6 +14,14 @@ For this to work inside TOE3, the game must expose a supported way to add mirror
 - **Right down mirror:** mounted high on the right side of the cab and aimed down/outward, showing the front-right wheel area and road edge.
 - Each view uses its own camera in the visual demo.
 
+## DLC source package (prototype)
+
+- `DLC/manifest.json`: package metadata and independent front/right mirror camera settings.
+- `DLC/TwoMirrorRig.cs`: Unity-side two-camera RenderTexture prototype.
+- `DLC/README.md`: package contents and integration requirements.
+
+This is source/specification for a prototype, not a game-loadable DLC archive. TOE3 0.9.86 support for external camera mods remains unconfirmed.
+
 ## Repository layout
 
 - `Prototype/LookDownMirrorCamera.cs`: Unity-side rendering proof of concept.
