@@ -15,7 +15,7 @@ This plan validates the Unity source prototype only. It does not claim that the 
 
 1. Confirm the vehicle root's forward, right, and up axes.
 2. Assign each camera and its matching mirror Renderer in the Inspector.
-3. Set each camera's culling mask so it excludes the mirror display surfaces. This prevents recursive mirror-in-mirror rendering.
+3. Put both mirror display surfaces on a dedicated Unity layer (for example, `MirrorSurface`). Select that layer in the component's `mirrorSurfaceLayers` field. The component removes those layers from both mirror cameras' culling masks to prevent recursive mirror-in-mirror rendering.
 4. Start with 256×256 textures on mobile; increase to 512×512 only if the image remains clear and performance is acceptable.
 5. Set `renderEveryNFrames` to 2 as the initial mobile setting. Use 1 only if smoother updates are needed and the device can sustain them.
 
@@ -52,6 +52,7 @@ Record each item as PASS, FAIL, or NOT TESTED:
 | Front Down shows ground ahead of bumper | NOT TESTED |
 | Right Down shows wheel area and road edge | NOT TESTED |
 | No recursive mirror image | NOT TESTED |
+| Mirror surfaces excluded by `mirrorSurfaceLayers` | NOT TESTED |
 | Cameras stay attached while vehicle moves | NOT TESTED |
 | Two mirrors render together without major slowdown | NOT TESTED |
 | Tested in TOE3 Android 0.9.86 through an authorized integration | NOT TESTED |
