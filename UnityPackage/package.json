@@ -1,0 +1,10 @@
+{
+  "name": "com.samirk.toe3-volcano-mirrors",
+  "version": "0.1.0",
+  "displayName": "TOE3 Volcano Blind-Spot Mirrors (Prototype)",
+  "description": "Unity source package for two independent downward-facing mirror camera prototypes. Not an installable TOE3 mod.",
+  "unity": "2021.3",
+  "author": {
+    "name": "Project contributor"
+  }
+}
