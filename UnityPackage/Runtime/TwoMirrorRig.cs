@@ -27,6 +27,10 @@ namespace Toe3.VolcanoMirrors
             [HideInInspector] public MaterialPropertyBlock block;
         }
 
+        [Header("Mobile performance")]
+        [Tooltip("Render mirror cameras once every N frames. 1 = every frame, 2 = half rate, 3 = one in three frames.")]
+        [Range(1, 3)] public int renderEveryNFrames = 2;
+
         [Header("Front-facing downward mirror")]
         public Mirror frontDown = new Mirror
         {
@@ -93,7 +97,8 @@ namespace Toe3.VolcanoMirrors
             }
 
             mirror.camera.targetTexture = mirror.texture;
-            mirror.camera.enabled = true;
+            // Cameras are enabled selectively in LateUpdate to reduce mobile GPU load.
+            mirror.camera.enabled = false;
             mirror.camera.fieldOfView = mirror.fieldOfView;
             mirror.camera.nearClipPlane = mirror.nearClip;
             mirror.camera.farClipPlane = mirror.farClip;
@@ -113,6 +118,15 @@ namespace Toe3.VolcanoMirrors
             if (!initialized) return;
             UpdatePose(frontDown);
             UpdatePose(rightDown);
+            bool renderThisFrame = Time.frameCount % Mathf.Clamp(renderEveryNFrames, 1, 3) == 0;
+            SetCameraRenderState(frontDown, renderThisFrame);
+            SetCameraRenderState(rightDown, renderThisFrame);
+        }
+
+        private void SetCameraRenderState(Mirror mirror, bool shouldRender)
+        {
+            if (mirror != null && mirror.camera != null)
+                mirror.camera.enabled = shouldRender;
         }
 
         private void UpdatePose(Mirror mirror)
@@ -132,9 +146,12 @@ namespace Toe3.VolcanoMirrors
         private void Release(Mirror mirror)
         {
             if (mirror == null) return;
-            if (mirror.camera != null &&
-                mirror.camera.targetTexture == mirror.texture)
-                mirror.camera.targetTexture = null;
+            if (mirror.camera != null)
+            {
+                mirror.camera.enabled = false;
+                if (mirror.camera.targetTexture == mirror.texture)
+                    mirror.camera.targetTexture = null;
+            }
 
             if (mirror.texture != null)
             {
