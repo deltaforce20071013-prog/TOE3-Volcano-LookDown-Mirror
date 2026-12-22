@@ -1,33 +1,31 @@
 # TOE3 Volcano Look-Down Mirror
 
-A research prototype for a **right-upper, downward-facing blind-spot mirror** concept for Truckers of Europe 3 (TOE3), targeting the user's reported game version **0.9.86** and Volcano truck.
+A research prototype for two downward-facing blind-spot mirror concepts for Truckers of Europe 3 (TOE3), targeting the user's reported game version **0.9.86** and Volcano truck.
 
 ## Compatibility status
 
-**This is not an installable TOE3 DLC or a confirmed working game mod.** The Unity C# script in `Prototype/` demonstrates the rendering technique only: a secondary camera renders a downward-facing view into a RenderTexture, displayed on a mirror surface.
+**This is not an installable TOE3 DLC or a confirmed working game mod.** The Unity C# script in `Prototype/` demonstrates the rendering technique only: a secondary camera renders a view into a RenderTexture, displayed on a mirror surface.
 
-For this to work inside TOE3, the game must expose a supported way to add a mirror surface, create/configure a secondary camera, render it to a texture, and load the changes in the target version. A public, supported TOE3 modding/camera API for version 0.9.86 has not been confirmed. Do not install modified APKs or unknown patchers. A Unity prototype cannot simply be copied into the game's files.
+For this to work inside TOE3, the game must expose a supported way to add mirror surfaces, create/configure secondary cameras, render them to textures, and load the changes in the target version. A public, supported TOE3 modding/camera API for version 0.9.86 has not been confirmed. Do not install modified APKs or unknown patchers.
 
-## Intended mirror view
+## Intended mirror views
 
-- Mount: high on the right side of the cab.
-- Aim: steeply downward and slightly outward.
-- Target: road surface, front-right wheel area, and curb/road edge beside the front-right corner.
-- Purpose: show the low front-right blind spot, not replace the ordinary right-side mirror.
+- **Front down mirror:** mounted high at the front of the cab and aimed down over the front bumper, showing the close ground area immediately ahead.
+- **Right down mirror:** mounted high on the right side of the cab and aimed down/outward, showing the front-right wheel area and road edge.
+- Each view uses its own camera in the visual demo.
 
 ## Repository layout
 
 - `Prototype/LookDownMirrorCamera.cs`: Unity-side rendering proof of concept.
 - `Docs/COMPATIBILITY.md`: feasibility and testing notes.
-
-**Current status: prototype only; TOE3 integration unverified.**
-
+- `Docs/RESEARCH.md`: public compatibility research.
 
 ## Phone-friendly visual demo
 
-Open the GitHub Pages demo (after enabling Pages with the `main` branch and `/` root) to inspect the mirror angle on a phone. It uses a simplified truck model and a second camera; it is not connected to TOE3.
+Open the GitHub Pages demo (after enabling Pages with the `main` branch and `/` root) to inspect both camera angles on a phone. It uses a simplified truck model, not the actual Volcano model, and is not connected to TOE3.
 
-- `index.html`: demo page
+- `index.html`: demo page with front and right mirror panels
 - `style.css`: mobile layout
-- `demo.js`: 3D scene and secondary mirror camera
-- `Docs/RESEARCH.md`: public compatibility research
+- `demo.js`: 3D scene and two independent mirror cameras
+
+**Current status: visual prototype only; TOE3 integration unverified.**
