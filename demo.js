@@ -144,7 +144,7 @@ rightPositionInputs.forEach(input=>input.addEventListener("input",updateRightMir
 frontPitchInput.addEventListener("input",updateFrontMirror);
 frontPositionInputs.forEach(input=>input.addEventListener("input",updateFrontMirror));
 document.querySelector("#reset").addEventListener("click",()=>{
-  pitchInput.value="58";yawInput.value="14";frontPitchInput.value="68";
+  pitchInput.value="58";yawInput.value="18";frontPitchInput.value="68";
   ["1.22","2.92","-1.25"].forEach((v,i)=>rightPositionInputs[i].value=v);
   ["0","3.08","-2.05"].forEach((v,i)=>frontPositionInputs[i].value=v);
   updateRightMirror();updateFrontMirror();
