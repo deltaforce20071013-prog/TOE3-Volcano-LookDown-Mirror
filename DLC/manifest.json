@@ -1,0 +1,67 @@
+{
+  "name": "TOE3 Volcano Blind-Spot Mirror DLC",
+  "id": "toe3.volcano.blindspot.mirrors",
+  "version": "0.1.0-prototype",
+  "target": {
+    "game": "Truckers of Europe 3",
+    "platform": "Android",
+    "reportedGameVersion": "0.9.86",
+    "vehicle": "Volcano"
+  },
+  "status": "prototype_not_installable",
+  "description": "Two independent downward-facing blind-spot camera concepts.",
+  "mirrors": [
+    {
+      "id": "front_down",
+      "displayName": "Front Down Mirror",
+      "mount": "front_upper_cab",
+      "purpose": "Show ground immediately ahead of the front bumper",
+      "camera": {
+        "textureWidth": 512,
+        "textureHeight": 512,
+        "fieldOfView": 68,
+        "nearClip": 0.05,
+        "farClip": 24,
+        "localPosition": [
+          0,
+          2.95,
+          -1.9
+        ],
+        "localEuler": [
+          62,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "right_down",
+      "displayName": "Right Down Mirror",
+      "mount": "right_upper_cab",
+      "purpose": "Show front-right wheel area and road edge",
+      "camera": {
+        "textureWidth": 512,
+        "textureHeight": 512,
+        "fieldOfView": 62,
+        "nearClip": 0.05,
+        "farClip": 24,
+        "localPosition": [
+          1.22,
+          2.92,
+          -1.25
+        ],
+        "localEuler": [
+          58,
+          18,
+          0
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    "A supported TOE3 mod loader or official extension API",
+    "Access to the Volcano vehicle prefab and mirror render surfaces",
+    "Runtime support for secondary cameras and RenderTexture"
+  ],
+  "warning": "This manifest is a project specification, not a format recognized by TOE3. Do not rename it to an APK/OBB or install it as a game add-on."
+}
