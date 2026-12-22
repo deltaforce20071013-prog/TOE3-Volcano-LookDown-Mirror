@@ -59,14 +59,22 @@ namespace Toe3.VolcanoMirrors
         {
             bool frontOk = Initialize(frontDown);
             bool rightOk = Initialize(rightDown);
-            initialized = frontOk && rightOk;
+            initialized = frontOk || rightOk;
+
+            if (!frontOk)
+                Debug.LogWarning(
+                    "TwoMirrorRig: Front Down is unavailable. Right Down can still run.",
+                    this);
+
+            if (!rightOk)
+                Debug.LogWarning(
+                    "TwoMirrorRig: Right Down is unavailable. Front Down can still run.",
+                    this);
 
             if (!initialized)
             {
-                Release(frontDown);
-                Release(rightDown);
                 Debug.LogError(
-                    "TwoMirrorRig: assign a Camera and Renderer to both mirror entries.",
+                    "TwoMirrorRig: no mirror is configured. Assign at least one Camera and Renderer.",
                     this);
                 enabled = false;
             }
