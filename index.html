@@ -4,23 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <meta name="theme-color" content="#101820">
-  <title>TOE3 Look-Down Mirror Demo</title>
+  <title>TOE3 Volcano Blind-Spot Mirror Demo</title>
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
-    }
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
   </script>
 </head>
 <body>
   <main class="app">
     <header class="top">
       <div>
-        <p class="eyebrow">VOLCANO · BLIND-SPOT CAMERA</p>
+        <p class="eyebrow">VOLCANO · BLIND-SPOT CAMERAS</p>
         <h1>Look-Down Mirror</h1>
-        <p class="sub">Pastki o‘ng ko‘r zona uchun kamera prototipi</p>
+        <p class="sub">Old va o‘ng tomondagi pastki ko‘r zonalar</p>
       </div>
       <span class="status">DEMO</span>
     </header>
@@ -31,10 +27,18 @@
         <div id="mainView" class="canvas-wrap"></div>
       </div>
       <div class="mirror-panel panel">
-        <div class="panel-head"><span>O‘NG YUQORI KO‘ZGU</span><span class="live"><i></i> LIVE</span></div>
+        <div class="panel-head"><span>OLD PASTKI KO‘ZGU</span><span class="live"><i></i> LIVE</span></div>
+        <div id="frontMirrorView" class="mirror-screen">
+          <div class="crosshair">+</div>
+          <span class="mirror-label">KABINA OLDIDAGI KO‘R ZONA</span>
+        </div>
+        <div class="mirror-foot">Old bamper · olddagi asfalt · yaqin hudud</div>
+      </div>
+      <div class="mirror-panel panel">
+        <div class="panel-head"><span>O‘NG PASTKI KO‘ZGU</span><span class="live"><i></i> LIVE</span></div>
         <div id="mirrorView" class="mirror-screen">
           <div class="crosshair">+</div>
-          <span class="mirror-label">PASTKI O‘NG KO‘R ZONA</span>
+          <span class="mirror-label">OLD O‘NG KO‘R ZONA</span>
         </div>
         <div class="mirror-foot">Old o‘ng g‘ildirak · yo‘l cheti · asfalt</div>
       </div>
@@ -42,20 +46,23 @@
 
     <section class="controls panel">
       <div class="control-title">
-        <h2>Kamera burchagini sozlash</h2>
+        <h2>O‘ng ko‘zgu burchagi</h2>
         <button id="reset" type="button">Qayta tiklash</button>
       </div>
       <label class="slider-row">
-        <span>Pastga qarash</span>
-        <output id="pitchValue">58°</output>
+        <span>Pastga qarash</span><output id="pitchValue">58°</output>
         <input id="pitch" type="range" min="35" max="80" value="58">
       </label>
       <label class="slider-row">
-        <span>Tashqariga burilish</span>
-        <output id="yawValue">14°</output>
+        <span>Tashqariga burilish</span><output id="yawValue">14°</output>
         <input id="yaw" type="range" min="-15" max="40" value="14">
       </label>
-      <p class="hint">Burchaklarni o‘zgartirib, ko‘zgu ichida g‘ildirak va yo‘l cheti ko‘rinishini tekshir.</p>
+      <div class="control-title front-control-title"><h2>Old ko‘zgu burchagi</h2></div>
+      <label class="slider-row">
+        <span>Oldinga pastga qarash</span><output id="frontPitchValue">68°</output>
+        <input id="frontPitch" type="range" min="45" max="82" value="68">
+      </label>
+      <p class="hint">Har bir ko‘zgu mustaqil kamera tasvirini ko‘rsatadi. Burchaklarni o‘zgartirib, old bamper va old o‘ng g‘ildirak atrofidagi hududlarni tekshir.</p>
     </section>
 
     <footer>Bu mustaqil vizual prototip. Hozircha TOE3 o‘yiniga ulanmagan.</footer>
