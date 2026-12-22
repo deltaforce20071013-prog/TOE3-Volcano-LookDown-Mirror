@@ -70,7 +70,12 @@
       <label class="slider-row"><span>Chap / o‘ng (X)</span><output id="frontXValue">0.00 m</output><input id="frontX" type="range" min="-0.5" max="0.5" step="0.01" value="0"></label>
       <label class="slider-row"><span>Balandlik (Y)</span><output id="frontYValue">3.08 m</output><input id="frontY" type="range" min="2.5" max="3.6" step="0.01" value="3.08"></label>
       <label class="slider-row"><span>Old / orqa (Z)</span><output id="frontZValue">-2.05 m</output><input id="frontZ" type="range" min="-2.8" max="-1.2" step="0.01" value="-2.05"></label>
-      <p class="hint">Har bir ko‘zgu mustaqil kamera tasvirini ko‘rsatadi. Burchaklarni o‘zgartirib, old bamper va old o‘ng g‘ildirak atrofidagi hududlarni tekshir.</p>
+      <div class="export-row">
+        <button id="exportSettings" type="button">Kalibrlash JSON’ini yaratish</button>
+        <button id="copySettings" type="button" disabled>Nusxalash</button>
+      </div>
+      <textarea id="settingsOutput" class="settings-output" rows="12" readonly placeholder="Kalibrlash sozlamalari shu yerda paydo bo‘ladi."></textarea>
+      <p class="hint">JSON qiymatlari Unity prototipidagi localPosition va localEuler maydonlariga ko‘chirish uchun. Bu hali haqiqiy Volcano modeli bilan tekshirilmagan.</p>
     </section>
 
     <footer>Bu mustaqil vizual prototip. Hozircha TOE3 o‘yiniga ulanmagan.</footer>
