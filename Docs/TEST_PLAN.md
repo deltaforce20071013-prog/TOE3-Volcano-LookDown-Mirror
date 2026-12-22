@@ -19,6 +19,12 @@ This plan validates the Unity source prototype only. It does not claim that the 
 4. Start with 256×256 textures on mobile; increase to 512×512 only if the image remains clear and performance is acceptable.
 5. Set `renderEveryNFrames` to 2 as the initial mobile setting. Use 1 only if smoother updates are needed and the device can sustain them.
 
+## Independent mirror fallback
+
+- Test with both mirror entries assigned: both feeds should initialize.
+- Temporarily leave one mirror Camera or Renderer unassigned in the Unity test scene: the other mirror should continue working and a warning should identify the unavailable side.
+- Leave both entries unassigned: the component should disable itself and report an error.
+
 ## Visual acceptance checks
 
 ### Front Down
@@ -50,7 +56,9 @@ Record each item as PASS, FAIL, or NOT TESTED:
 | Check | Result |
 |---|---|
 | Front Down shows ground ahead of bumper | NOT TESTED |
+| Front Down works when Right Down is unassigned | NOT TESTED |
 | Right Down shows wheel area and road edge | NOT TESTED |
+| Right Down works when Front Down is unassigned | NOT TESTED |
 | No recursive mirror image | NOT TESTED |
 | Mirror surfaces excluded by `mirrorSurfaceLayers` | NOT TESTED |
 | Cameras stay attached while vehicle moves | NOT TESTED |
