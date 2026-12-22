@@ -30,6 +30,8 @@ namespace Toe3.VolcanoMirrors
         [Header("Mobile performance")]
         [Tooltip("Render mirror cameras once every N frames. 1 = every frame, 2 = half rate, 3 = one in three frames.")]
         [Range(1, 3)] public int renderEveryNFrames = 2;
+        [Tooltip("Layers containing mirror display surfaces. Excluded from both mirror cameras to prevent recursive rendering.")]
+        public LayerMask mirrorSurfaceLayers;
 
         [Header("Front-facing downward mirror")]
         public Mirror frontDown = new Mirror
@@ -105,6 +107,7 @@ namespace Toe3.VolcanoMirrors
             mirror.camera.allowHDR = false;
             mirror.camera.allowMSAA = false;
             mirror.camera.depthTextureMode = DepthTextureMode.None;
+            mirror.camera.cullingMask &= ~mirrorSurfaceLayers.value;
 
             mirror.surface.GetPropertyBlock(mirror.block);
             mirror.block.SetTexture(MainTex, mirror.texture);
@@ -151,6 +154,14 @@ namespace Toe3.VolcanoMirrors
                 mirror.camera.enabled = false;
                 if (mirror.camera.targetTexture == mirror.texture)
                     mirror.camera.targetTexture = null;
+            }
+
+            if (mirror.surface != null && mirror.block != null)
+            {
+                mirror.surface.GetPropertyBlock(mirror.block);
+                mirror.block.SetTexture(MainTex, null);
+                mirror.block.SetTexture(BaseMap, null);
+                mirror.surface.SetPropertyBlock(mirror.block);
             }
 
             if (mirror.texture != null)
