@@ -82,10 +82,12 @@ const pitchInput=document.querySelector("#pitch");
 const yawInput=document.querySelector("#yaw");
 const pitchValue=document.querySelector("#pitchValue");
 const yawValue=document.querySelector("#yawValue");
+const rightPositionInputs=["rightX","rightY","rightZ"].map(id=>document.querySelector("#"+id));
+const rightPositionValues=["rightXValue","rightYValue","rightZValue"].map(id=>document.querySelector("#"+id));
 function updateRightMirror(){
   const pitch=Number(pitchInput.value)*Math.PI/180;
   const yaw=Number(yawInput.value)*Math.PI/180;
-  const origin=new THREE.Vector3(1.22,2.92,-1.25);
+  const origin=new THREE.Vector3(...rightPositionInputs.map(input=>Number(input.value)));
   const distance=3.2;
   const target=new THREE.Vector3(
     origin.x + Math.sin(yaw)*distance,
@@ -96,14 +98,17 @@ function updateRightMirror(){
   mirrorCamera.lookAt(target);
   pitchValue.value=pitchInput.value+"°";
   yawValue.value=yawInput.value+"°";
+  rightPositionInputs.forEach((input,i)=>rightPositionValues[i].value=Number(input.value).toFixed(2)+" m");
 }
 
 // Front down-facing camera: mounted above the windshield and aimed over the bumper.
 const frontPitchInput=document.querySelector("#frontPitch");
 const frontPitchValue=document.querySelector("#frontPitchValue");
+const frontPositionInputs=["frontX","frontY","frontZ"].map(id=>document.querySelector("#"+id));
+const frontPositionValues=["frontXValue","frontYValue","frontZValue"].map(id=>document.querySelector("#"+id));
 function updateFrontMirror(){
   const pitch=Number(frontPitchInput.value)*Math.PI/180;
-  const origin=new THREE.Vector3(0,3.08,-2.05);
+  const origin=new THREE.Vector3(...frontPositionInputs.map(input=>Number(input.value)));
   const distance=3.7;
   const target=new THREE.Vector3(
     origin.x,
@@ -113,6 +118,7 @@ function updateFrontMirror(){
   frontMirrorCamera.position.copy(origin);
   frontMirrorCamera.lookAt(target);
   frontPitchValue.value=frontPitchInput.value+"°";
+  frontPositionInputs.forEach((input,i)=>frontPositionValues[i].value=Number(input.value).toFixed(2)+" m");
 }
 
 function resize(){
@@ -134,9 +140,13 @@ resize();
 
 pitchInput.addEventListener("input",updateRightMirror);
 yawInput.addEventListener("input",updateRightMirror);
+rightPositionInputs.forEach(input=>input.addEventListener("input",updateRightMirror));
 frontPitchInput.addEventListener("input",updateFrontMirror);
+frontPositionInputs.forEach(input=>input.addEventListener("input",updateFrontMirror));
 document.querySelector("#reset").addEventListener("click",()=>{
   pitchInput.value="58";yawInput.value="14";frontPitchInput.value="68";
+  ["1.22","2.92","-1.25"].forEach((v,i)=>rightPositionInputs[i].value=v);
+  ["0","3.08","-2.05"].forEach((v,i)=>frontPositionInputs[i].value=v);
   updateRightMirror();updateFrontMirror();
 });
 updateRightMirror();
