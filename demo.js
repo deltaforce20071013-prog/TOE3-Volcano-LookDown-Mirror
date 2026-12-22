@@ -152,6 +152,44 @@ document.querySelector("#reset").addEventListener("click",()=>{
 updateRightMirror();
 updateFrontMirror();
 
+const settingsOutput=document.querySelector("#settingsOutput");
+const exportSettingsButton=document.querySelector("#exportSettings");
+const copySettingsButton=document.querySelector("#copySettings");
+function buildCalibrationSettings(){
+  const rightPosition=rightPositionInputs.map(input=>Number(input.value));
+  const frontPosition=frontPositionInputs.map(input=>Number(input.value));
+  return {
+    format:"toe3-volcano-mirror-calibration",
+    status:"visual_prototype_values_not_game_verified",
+    front_down:{
+      localPosition:frontPosition,
+      localEuler:[Number(frontPitchInput.value),0,0],
+      fieldOfView:68
+    },
+    right_down:{
+      localPosition:rightPosition,
+      localEuler:[Number(pitchInput.value),Number(yawInput.value),0],
+      fieldOfView:62
+    },
+    note:"Values are calibrated against the simplified demo truck, not the actual TOE3 Volcano vehicle prefab."
+  };
+}
+exportSettingsButton.addEventListener("click",()=>{
+  settingsOutput.value=JSON.stringify(buildCalibrationSettings(),null,2);
+  copySettingsButton.disabled=false;
+});
+copySettingsButton.addEventListener("click",async()=>{
+  if(!settingsOutput.value) return;
+  try{
+    await navigator.clipboard.writeText(settingsOutput.value);
+    copySettingsButton.textContent="Nusxalandi";
+  }catch(error){
+    settingsOutput.focus();
+    settingsOutput.select();
+    copySettingsButton.textContent="Matnni belgilang";
+  }
+});
+
 function animate(){
   requestAnimationFrame(animate);
   for(const w of wheels) w.rotation.x += 0.001;
