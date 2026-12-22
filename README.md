@@ -21,3 +21,13 @@ For this to work inside TOE3, the game must expose a supported way to add a mirr
 - `Docs/COMPATIBILITY.md`: feasibility and testing notes.
 
 **Current status: prototype only; TOE3 integration unverified.**
+
+
+## Phone-friendly visual demo
+
+Open the GitHub Pages demo (after enabling Pages with the `main` branch and `/` root) to inspect the mirror angle on a phone. It uses a simplified truck model and a second camera; it is not connected to TOE3.
+
+- `index.html`: demo page
+- `style.css`: mobile layout
+- `demo.js`: 3D scene and secondary mirror camera
+- `Docs/RESEARCH.md`: public compatibility research
